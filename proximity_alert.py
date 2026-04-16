@@ -1,6 +1,9 @@
 import time
+from datetime import datetime
 
 from picarx import Picarx
+
+from robot_hat.tts import TTS
 
 
 MAX_DISTANCE = 100
@@ -27,11 +30,15 @@ def read_distance_median(samples=7, delay=0.02):
 
 
 def main():
+    tts = TTS(engine='espeak') # worse quality but faster response
+    # tts = TTS(engine='pico2wave', lang='en-US') # better quality but slower response
+    # # Say something
+    tts.say("Hello! I'm speaking now")
     try:
         while True:
             distance = read_distance_median()
             if distance is not None and 0 < distance < TOO_CLOSE_THRESHOLD_CM:
-                print("you are too close!")
+                print("you are too close! at ", datetime.now().strftime("%H:%M:%S"))
             time.sleep(0.1)
     except KeyboardInterrupt:
         pass
