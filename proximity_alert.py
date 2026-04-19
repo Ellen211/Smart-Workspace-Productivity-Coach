@@ -1,5 +1,6 @@
 import time
 from datetime import datetime
+import threading
 
 from picarx import Picarx
 
@@ -31,15 +32,23 @@ def read_distance_median(samples=7, delay=0.02):
     return vals[len(vals) // 2]
 
 
-def main():
-    tts = TTS(engine='espeak') # worse quality but faster response
-    # tts = TTS(engine='pico2wave', lang='en-US') # better quality but slower response
+def monitor_proximity(stop_event=None, tts_engine='espeak', tts_lang='en-US', poll_interval=0.1):
+    tts_kwargs = {'engine': tts_engine}
+    if tts_engine == 'pico2wave':
+        tts_kwargs['lang'] = tts_lang
+    tts = TTS(**tts_kwargs)
+
+    if stop_event is None:
+        stop_event = threading.Event()
+        owns_stop_event = True
+    else:
+        owns_stop_event = False
 
     too_close_start = None
     warning_spoken = False
 
     try:
-        while True:
+        while not stop_event.is_set():
             distance = read_distance_median()
             if distance is not None and 0 < distance < TOO_CLOSE_THRESHOLD_CM:
                 print("you are too close! at ", datetime.now().strftime("%H:%M:%S"))
@@ -54,11 +63,16 @@ def main():
             else:
                 too_close_start = None
                 warning_spoken = False
-            time.sleep(0.1)
+            time.sleep(poll_interval)
     except KeyboardInterrupt:
-        pass
+        if owns_stop_event:
+            stop_event.set()
     finally:
         px.stop()
+
+
+def main():
+    monitor_proximity()
 
 
 if __name__ == "__main__":
