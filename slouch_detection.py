@@ -1,13 +1,11 @@
 import cv2
 import mediapipe as mp
 import numpy as np
-import urllib.request
-import os
 
 # find the first camera that works
 def find_camera():
     for i in range(5):
-        cap = cv2.VideoCapture(i, cv2.CAP_DSHOW)
+        cap = cv2.VideoCapture(i, cv2.CAP_V4L2)
         if cap.isOpened():
             ret, _ = cap.read()
             if ret:
@@ -19,19 +17,9 @@ def find_camera():
 
 cap = find_camera()
 
-# download the model if we dont have it yet
-MODEL_PATH = "pose_landmarker_lite.task"
-if not os.path.exists(MODEL_PATH):
-    urllib.request.urlretrieve(
-        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
-        MODEL_PATH
-    )
-
 # mediapipe
-BaseOptions = mp.tasks.BaseOptions
-PoseLandmarker = mp.tasks.vision.PoseLandmarker
-PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
-VisionRunningMode = mp.tasks.vision.RunningMode
+mp_pose = mp.solutions.pose
+mp_drawing = mp.solutions.drawing_utils
 
 # thresholds
 SLOUCH_THRESHOLD = 15       # degrees before calibration
@@ -62,21 +50,12 @@ def get_coords(landmarks, idx, w, h):
     return (int(lm.x * w), int(lm.y * h))
 
 def which_side(landmarks):
-    # figure out which side is facing the camera
-    if landmarks[11].visibility > landmarks[12].visibility:
-        return 7, 11  # left ear, left shoulder
-    return 8, 12      # right ear, right shoulder
-
-options = PoseLandmarkerOptions(
-    base_options=BaseOptions(model_asset_path=MODEL_PATH),
-    running_mode=VisionRunningMode.VIDEO,
-    min_pose_detection_confidence=0.5,
-    min_tracking_confidence=0.5,
-)
+    if landmarks[mp_pose.PoseLandmark.LEFT_EAR].visibility > landmarks[mp_pose.PoseLandmark.RIGHT_EAR].visibility:
+        return mp_pose.PoseLandmark.LEFT_EAR, mp_pose.PoseLandmark.LEFT_SHOULDER
+    return mp_pose.PoseLandmark.RIGHT_EAR, mp_pose.PoseLandmark.RIGHT_SHOULDER
 
 # main loop
-with PoseLandmarker.create_from_options(options) as landmarker:
-    ts = 0
+with mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5) as pose:
     baseline = None
     prev_ear = None
     prev_shoulder = None
@@ -89,16 +68,15 @@ with PoseLandmarker.create_from_options(options) as landmarker:
 
         h, w, _ = frame.shape
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        img = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
 
-        ts += 33  # roughly 30fps
-        results = landmarker.detect_for_video(img, ts)
+        results = pose.process(rgb)
 
         status = "No pose detected"
         color = (0, 255, 0)
+        angle = None
 
         if results.pose_landmarks:
-            lms = results.pose_landmarks[0]
+            lms = results.pose_landmarks.landmark
 
             # check if theyre facing the camera instead of sideways
             ls = get_coords(lms, 11, w, h)
@@ -175,7 +153,7 @@ with PoseLandmarker.create_from_options(options) as landmarker:
         key = cv2.waitKey(1) & 0xFF
         if key == ord('q'):
             break
-        elif key == ord('c') and results.pose_landmarks:
+        elif key == ord('c') and angle is not None:
             baseline = angle
             slouch_count = 0
             print(f"calibrated! baseline: {baseline:.1f}")
