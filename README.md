@@ -22,10 +22,23 @@ source ~/.bashrc
 pip install opencv-python numpy mediapipe==0.10.9
 ```
 
-### Slouch Detection
+
+### Run Both Features Together
 
 ```bash
-python3 slouch_detection.py
+python3 run_productivity_coach.py
+```
+
+With Raspberry Pi camera via libcamerify:
+
+```bash
+libcamerify python3 run_productivity_coach.py
+```
+
+Optional TTS engine:
+
+```bash
+python3 run_productivity_coach.py --ttsEngine pico2wave --ttsLang en-US
 ```
 
 ### Camera Modes (Raspberry Pi + USB)
