@@ -1,4 +1,5 @@
 import argparse
+import subprocess
 import threading
 import time
 
@@ -115,6 +116,19 @@ EAR_OFFSET = 30             # pixels to shift ear back
 EAR_SMOOTH = 0.3
 SHOULDER_SMOOTH = 0.05      # shoulder barely moves, acts like an anchor
 SLOUCH_FRAMES = 15          # how many frames before we say ur slouching (~0.5s at 30fps)
+POSTURE_WARNING_MESSAGE = "Maintain good posture!"
+POSTURE_WARNING_COOLDOWN_SEC = 10
+
+
+def speak_espeak_async(message):
+    def _speak():
+        try:
+            subprocess.run(["espeak", message], check=False)
+        except OSError:
+            # espeak may not be installed on non-Raspberry Pi systems.
+            pass
+
+    threading.Thread(target=_speak, daemon=True).start()
 
 
 def get_angle(shoulder, ear):
@@ -156,6 +170,7 @@ def run(camera_id=None, width=640, height=480, scan_all=False):
         prev_ear = None
         prev_shoulder = None
         slouch_count = 0
+        last_posture_warning_time = 0.0
 
 
         while True:
@@ -245,6 +260,11 @@ def run(camera_id=None, width=640, height=480, scan_all=False):
                     else:
                         status = f"SLOUCHING! Angle: {angle:.1f}"
                     color = (0, 0, 255)
+
+                    now = time.time()
+                    if now - last_posture_warning_time >= POSTURE_WARNING_COOLDOWN_SEC:
+                        speak_espeak_async(POSTURE_WARNING_MESSAGE)
+                        last_posture_warning_time = now
                 else:
                     if baseline is not None:
                         status = f"Good posture (+{angle - baseline:.1f})"

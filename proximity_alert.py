@@ -9,7 +9,7 @@ from robot_hat.tts import TTS
 
 MAX_DISTANCE = 100
 TOO_CLOSE_THRESHOLD_CM = 45
-TOO_CLOSE_DURATION_SEC = 10
+TOO_CLOSE_DURATION_SEC = 5
 TOO_CLOSE_MESSAGE = "You should maintain a normal distance from your screen"
 
 
