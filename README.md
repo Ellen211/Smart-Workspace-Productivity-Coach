@@ -1,13 +1,15 @@
 # Smart-Workspace-Productivity-Coach
 
 ## Notes
-- Python 3.11 is required, mediapipe does not have ARM64 wheels for newer versions
+- Python 3.9-3.11 is required, mediapipe does not have ARM64 wheels for newer versions
 
 ## Setup
 
-### 1 — Create Python 3.11 environment
+### 1 — Create Python 3.9 environment
+Best for compatibility with Sunfounder Picar-X
+
 ```bash
-conda create -n workspace python=3.11
+conda create -n workspace python=3.9
 ```
 
 ### 2 — Auto-activate on startup
@@ -19,9 +21,45 @@ source ~/.bashrc
 
 ### 3 — Install dependencies
 ```bash
-pip install opencv-python numpy mediapipe==0.10.9
+conda activate workspace
 ```
 
+```bash
+pip install opencv-python numpy mediapipe==0.10.9
+```
+```bash
+cd ~/
+git clone -b 2.5.x https://github.com/sunfounder/robot-hat.git --depth 1
+cd robot-hat
+sudo $(which python3) install.py
+```
+
+```bash
+cd ~/
+git clone -b 2.1.x https://github.com/sunfounder/picar-x.git --depth 1
+cd picar-x
+sudo $(which pip3) install . --break
+```
+
+```bash
+python -m pip install -U pip setuptools wheel
+python -m pip install ~/robot-hat
+```
+
+```bash
+python -m pip install -U pip setuptools wheel
+python -m pip install ~/robot-hat
+python -m pip install gpiozero RPi.GPIO smbus2
+python -m pip install pyaudio
+python -m pip install lgpio
+```
+
+Ensure that audio actually plays
+
+```bash
+cd ~/robot-hat
+sudo bash i2samp.sh
+```
 
 ### Run Both Features Together
 
