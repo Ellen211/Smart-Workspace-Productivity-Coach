@@ -1,3 +1,6 @@
 mediapipe==0.10.9
 opencv-python
 numpy
+adafruit-blinka
+adafruit-circuitpython-dht
+lgpio
