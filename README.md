@@ -105,3 +105,18 @@ python3 slouch_detection.py --scanAllCameras
 - `--scanAllCameras` is useful for USB webcams but is not recommended with `libcamerify`
 - If a camera opens but no frames appear, set `--cameraId` explicitly
 
+### DHT22 Humidity Sensor Setup
+
+The project uses a DHT22 sensor to measure room temperature and humidity.
+
+Wire the DHT22 to an open digital port (0-3), preferabbly port 0 since this is what the code is setup for.
+
+Example using digital port D0:
+
+```text
+DHT22      PiCar-X D0
+
+OUT   ->   Sig
++     ->   3V3
+-     ->   GND
+
