@@ -1,5 +1,6 @@
 import board
 import adafruit_dht
+import time
 
 # =========================
 # CHANGE THIS IF NEEDED
@@ -14,32 +15,40 @@ import adafruit_dht
 # Digital 3 = board.D22
 DHT_PIN = board.D17
 
-def read_humidity():
-    # Initialize sensor on selected pin
-    dht = adafruit_dht.DHT22(DHT_PIN)
+# Initialize
+_dht = adafruit_dht.DHT22(DHT_PIN)
 
-    try:
-        # Read temperature (C) and humidity
-        temp_c = dht.temperature
-        humidity = dht.humidity
+def read_humidity(retries=5, delay=2):
+    for _ in range(retries):
+        try:
+            temp_c = _dht.temperature
+            humidity = _dht.humidity
 
-        # If read fails, return nothing
-        if temp_c is None or humidity is None:
-            return None
+            if temp_c is not None and humidity is not None:
+                temp_f = temp_c * 9 / 5 + 32
+                return {
+                    "temperature_f": round(temp_f, 1),
+                    "humidity": round(humidity, 1)
+                }
 
-        # Convert to Fahrenheit
-        temp_f = temp_c * 9 / 5 + 32
+        except RuntimeError:
+            pass
 
-        # Return cleaned data
-        return {
-            "temperature_f": round(temp_f, 1),
-            "humidity": round(humidity, 1)
-        }
+        time.sleep(delay)
 
-    except RuntimeError:
-        # Sensor read errors are common
-        return None
+    return None
 
-    finally:
-        # Clean up sensor
-        dht.exit()
+def monitor_humidity(stop_event, check_interval=60):
+    while not stop_event.is_set():
+        data = read_humidity()
+        if data:
+            temp = data["temperature_f"]
+            humidity = data["humidity"]
+            print(f"[Humidity] {humidity}% | {temp}°F")
+
+            if humidity > 70:
+                print("[Alert] High humidity — may cause fatigue")
+            elif humidity < 30:
+                print("[Alert] Low humidity — stay hydrated")
+
+        stop_event.wait(check_interval)
