@@ -3,6 +3,7 @@ import threading
 
 from proximity_alert import monitor_proximity
 from slouch_detection import run as run_slouch_detection
+from humidity_sensor import monitor_humidity
 
 
 def main():
@@ -25,7 +26,15 @@ def main():
         },
         daemon=True,
     )
+
+    humidity_thread = threading.Thread(
+    target=monitor_humidity,
+    kwargs={"stop_event": stop_event, "check_interval": 60},
+    daemon=True,
+    )
+
     proximity_thread.start()
+    humidity_thread.start()
 
     try:
         run_slouch_detection(
@@ -37,6 +46,7 @@ def main():
     finally:
         stop_event.set()
         proximity_thread.join(timeout=2.0)
+        humidity_thread.join(timeout=2.0)
 
 
 if __name__ == "__main__":
