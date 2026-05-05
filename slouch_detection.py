@@ -160,7 +160,7 @@ def which_side(landmarks):
     return mp_pose.PoseLandmark.RIGHT_EAR, mp_pose.PoseLandmark.RIGHT_SHOULDER
 
 
-def run(camera_id=None, width=640, height=480, scan_all=False):
+def run(camera_id=None, width=640, height=480, scan_all=False, on_status_change=None):
     stream = find_camera(camera_id=camera_id, width=width, height=height, scan_all=scan_all)
     time.sleep(1.0)
 
@@ -171,7 +171,15 @@ def run(camera_id=None, width=640, height=480, scan_all=False):
         prev_shoulder = None
         slouch_count = 0
         last_posture_warning_time = 0.0
+        last_status = None  # track last status to avoid redundant callbacks
 
+        def maybe_update_status(new_status):
+            # only call the callback if the status has changed to reduce noise
+            nonlocal last_status
+            if new_status != last_status:
+                last_status = new_status
+                if on_status_change:
+                    on_status_change(new_status)
 
         while True:
             ret, frame = stream.read()
@@ -204,6 +212,7 @@ def run(camera_id=None, width=640, height=480, scan_all=False):
                 if spread > 0.15:
                     status = "Please position camera to your side"
                     color = (0, 255, 255)
+                    maybe_update_status(status)
                     cv2.putText(frame, status, (30, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.8, color, 2)
                     cv2.imshow("Slouch Detection", frame)
                     if cv2.waitKey(1) & 0xFF == ord('q'):
@@ -271,6 +280,7 @@ def run(camera_id=None, width=640, height=480, scan_all=False):
                     else:
                         status = f"Good posture ({angle:.1f})"
 
+            maybe_update_status(status)
 
             cv2.putText(frame, status, (30, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.8, color, 2)
 
