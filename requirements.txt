@@ -4,3 +4,4 @@ numpy
 adafruit-blinka
 adafruit-circuitpython-dht
 lgpio
+google-generativeai
