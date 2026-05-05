@@ -18,6 +18,9 @@ DHT_PIN = board.D17
 # Initialize
 _dht = adafruit_dht.DHT22(DHT_PIN)
 
+# Shared state — other modules can read this
+latest_reading = {"temperature_f": None, "humidity": None}
+
 def read_humidity(retries=5, delay=2):
     for _ in range(retries):
         try:
@@ -42,6 +45,8 @@ def monitor_humidity(stop_event, check_interval=60):
     while not stop_event.is_set():
         data = read_humidity()
         if data:
+            latest_reading["temperature_f"] = data["temperature_f"]
+            latest_reading["humidity"] = data["humidity"]
             temp = data["temperature_f"]
             humidity = data["humidity"]
             print(f"[Humidity] {humidity}% | {temp}°F")
