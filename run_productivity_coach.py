@@ -42,9 +42,9 @@ def main():
     )
 
     humidity_thread = threading.Thread(
-    target=monitor_humidity,
-    kwargs={"stop_event": stop_event, "check_interval": 60},
-    daemon=True,
+        target=monitor_humidity,
+        kwargs={"stop_event": stop_event, "check_interval": 60},
+        daemon=True,
     )
 
     llm_thread = threading.Thread(

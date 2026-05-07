@@ -16,7 +16,7 @@ import time
 DHT_PIN = board.D17
 
 # Initialize
-_dht = adafruit_dht.DHT22(DHT_PIN)
+_dht = adafruit_dht.DHT22(DHT_PIN, use_pulseio=False) # use_pulseio=False for Raspberry Pi 4 and later to avoid RuntimeError: No module named 'pulseio'
 
 # Shared state — other modules can read this
 latest_reading = {"temperature_f": None, "humidity": None}
