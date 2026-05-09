@@ -95,7 +95,7 @@ CALIB_THRESHOLD = 10        # degrees after calibration
 EAR_OFFSET = 30             # pixels to shift ear back
 EAR_SMOOTH = 0.3
 SHOULDER_SMOOTH = 0.05      # shoulder barely moves, acts like an anchor
-SLOUCH_FRAMES = 15          # how many frames before we say ur slouching (~0.5s at 30fps)
+SLOUCH_FRAMES = 60          # how many frames before we say ur slouching (~2s at 30fps)
 POSTURE_WARNING_MESSAGE = "Maintain good posture!"
 POSTURE_WARNING_COOLDOWN_SEC = 10
 

@@ -1,6 +1,17 @@
 import argparse
+import os
 import threading
 import time
+import warnings
+
+os.environ["GLOG_minloglevel"] = "2"
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
+os.environ["QT_LOGGING_RULES"] = "qt.qpa.*=false"
+warnings.filterwarnings("ignore", category=FutureWarning)
+
+# Suppress C-level stderr noise (Qt fonts, mediapipe, XNNPACK)
+_devnull = open(os.devnull, 'w')
+os.dup2(_devnull.fileno(), 2)
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -33,8 +44,16 @@ def main():
     def set_slouch_status(s):
         slouch_state["status"] = s
 
+    last_coaching_time = {"t": 0}
+    COACHING_COOLDOWN_SEC = 60
+
     def trigger_coaching_moment(sensor_status):
         """Fires immediately when a sensor event occurs (slouching, too close)."""
+        now = time.time()
+        if now - last_coaching_time["t"] < COACHING_COOLDOWN_SEC:
+            return
+        last_coaching_time["t"] = now
+
         temp = humidity_data.get("temperature_f")
         humidity = humidity_data.get("humidity")
 
@@ -46,8 +65,11 @@ def main():
             elif humidity < 30:
                 parts.append("Low humidity detected.")
 
-        advice = coach.get_advice(" ".join(parts))
-        voice.say(advice)
+        try:
+            advice = coach.get_advice(" ".join(parts))
+            voice.say(advice)
+        except Exception as e:
+            print(f"[Coach error]: {e}")
 
     stop_event = threading.Event()
 
@@ -55,8 +77,6 @@ def main():
         target=monitor_proximity,
         kwargs={
             "stop_event": stop_event,
-            "tts_engine": args.ttsEngine,
-            "tts_lang": args.ttsLang,
             "callback": trigger_coaching_moment,
         },
         daemon=True,
@@ -93,11 +113,16 @@ def main():
             on_status_change=set_slouch_status,
             callback=trigger_coaching_moment,
         )
+    except KeyboardInterrupt:
+        pass
     finally:
         stop_event.set()
-        proximity_thread.join(timeout=2.0)
-        humidity_thread.join(timeout=2.0)
-        llm_thread.join(timeout=2.0)
+        try:
+            proximity_thread.join(timeout=2.0)
+            humidity_thread.join(timeout=2.0)
+            llm_thread.join(timeout=2.0)
+        except KeyboardInterrupt:
+            pass
 
 def llm_coach_loop(stop_event, get_slouch_status, coach, voice, interval=60):
     """
