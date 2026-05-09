@@ -88,18 +88,6 @@ With external camera via libcamerify:
 libcamerify run_productivity_coach.py --cameraId 1
 ```
 
-Optional TTS engine:
-
-```bash
-python3 run_productivity_coach.py --ttsEngine pico2wave --ttsLang en-US
-```
-
-With Raspberry Pi camera via libcamerify:
-
-```bash
-libcamerify python3 run_productivity_coach.py --ttsEngine pico2wave --ttsLang en-US
-```
-
 ### Camera Modes (Raspberry Pi + USB)
 
 Commands:

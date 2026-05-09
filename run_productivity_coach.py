@@ -27,8 +27,6 @@ def main():
     parser.add_argument("--frameWidth", type=int, default=640, help="Capture frame width for slouch detection")
     parser.add_argument("--frameHeight", type=int, default=480, help="Capture frame height for slouch detection")
     parser.add_argument("--scanAllCameras", action="store_true", help="Scan camera indices 0-4")
-    parser.add_argument("--ttsEngine", default="espeak", choices=["espeak", "pico2wave"], help="TTS engine")
-    parser.add_argument("--ttsLang", default="en-US", help="Language for pico2wave TTS")
     parser.add_argument("--llmInterval", type=int, default=60, help="Seconds between periodic LLM coaching tips")
     args = parser.parse_args()
 
@@ -132,7 +130,7 @@ def llm_coach_loop(stop_event, get_slouch_status, coach, voice, interval=60):
         stop_event: threading.Event to signal loop termination
         get_slouch_status: function that returns current slouch status
         coach: instance of ProductivityCoachLLM for generating advice
-        voice: instance of SimpleCoachVoice for TTS output
+        voice: instance of SimpleCoachVoice for speaking advice
         interval: time in seconds between advice updates
     """
     while not stop_event.is_set():
