@@ -6,15 +6,13 @@ from picarx import Picarx
 
 from robot_hat.tts import TTS
 
-
 MAX_DISTANCE = 100
 TOO_CLOSE_THRESHOLD_CM = 45
 TOO_CLOSE_DURATION_SEC = 5
 TOO_CLOSE_MESSAGE = "You should maintain a normal distance from your screen"
 
-
+# Initialize the PicarX
 px = Picarx()
-
 
 def read_distance_median(samples=7, delay=0.02):
     """Read multiple ultrasonic values and return the median of valid readings."""
@@ -32,7 +30,8 @@ def read_distance_median(samples=7, delay=0.02):
     return vals[len(vals) // 2]
 
 
-def monitor_proximity(stop_event=None, tts_engine='espeak', tts_lang='en-US', poll_interval=0.1):
+def monitor_proximity(stop_event=None, tts_engine='espeak', tts_lang='en-US', poll_interval=0.1, callback=None):
+    """Continuously monitor distance and trigger alerts when too close for too long."""
     tts_kwargs = {'engine': tts_engine}
     if tts_engine == 'pico2wave':
         tts_kwargs['lang'] = tts_lang
@@ -58,7 +57,10 @@ def monitor_proximity(stop_event=None, tts_engine='espeak', tts_lang='en-US', po
 
                 elapsed = time.time() - too_close_start
                 if elapsed >= TOO_CLOSE_DURATION_SEC and not warning_spoken:
-                    tts.say(TOO_CLOSE_MESSAGE)
+                    if callback:
+                        callback("The user is leaning too close to the screen.")
+                    else:
+                        tts.say(TOO_CLOSE_MESSAGE)
                     warning_spoken = True
             else:
                 too_close_start = None
@@ -69,7 +71,6 @@ def monitor_proximity(stop_event=None, tts_engine='espeak', tts_lang='en-US', po
             stop_event.set()
     finally:
         px.stop()
-
 
 def main():
     monitor_proximity()

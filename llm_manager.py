@@ -3,6 +3,7 @@ import os
 import subprocess
 import time
 
+
 class SimpleCoachVoice:
     """Handles Text-to-Speech using direct subprocess calls to espeak."""
     def __init__(self):
@@ -15,6 +16,7 @@ class SimpleCoachVoice:
             subprocess.run(["espeak", "-ven", "-s150", message], check=False)
         except OSError:
             print("[Error: 'espeak' is not installed on this system]")
+
 
 class ProductivityCoachLLM:
     def __init__(self, api_key=None):
@@ -51,6 +53,7 @@ class ProductivityCoachLLM:
             return response.text.strip()
         except Exception as e:
             return f"Error connecting to Gemini: {e}"
+
 
 if __name__ == "__main__":
     from dotenv import load_dotenv
