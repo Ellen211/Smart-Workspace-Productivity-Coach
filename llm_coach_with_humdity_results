@@ -1,0 +1,110 @@
+(workspace) ellensiro@EllenRaspberryPi5:~/Smart-Workspace-Productivity-Coach $ libcamerify python3 run_productivity_coach.py
+/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+[2:25:05.005497395] [19266]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0+rpt20260205
+[2:25:05.016611344] [19431]  INFO RPI pisp.cpp:720 libpisp version v1.4.0 23-03-2026 (13:29:05)
+[2:25:05.030601938] [19431]  INFO IPAProxy ipa_proxy.cpp:180 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/ov5647.json
+[2:25:05.041164477] [19431]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36' for pipeline handler rpi/pisp
+[2:25:05.041286015] [19431]  INFO RPI pisp.cpp:1181 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 to CFE device /dev/media2 and ISP device /dev/media0 using PiSP variant BCM2712_D0
+[2:25:05.042105630] [19266]  INFO Camera camera.cpp:1215 configuring streams: (0) 640x480-RGB888/sRGB
+[2:25:05.042300317] [19431]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+[2:25:05.042625911] [19266]  INFO Camera camera.cpp:1215 configuring streams: (0) 640x480-RGB888/sRGB
+[2:25:05.042710467] [19431]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+[2:25:05.056618968] [19266]  INFO Camera camera.cpp:1215 configuring streams: (0) 640x480-RGB888/sRGB
+[2:25:05.058523701] [19431]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+[2:25:05.059327798] [19266]  INFO Camera camera.cpp:1215 configuring streams: (0) 640x480-RGB888/sRGB
+[2:25:05.060227470] [19431]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+Using camera index 0 (CAP_V4L2)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in "/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/plugins"
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+[Humidity] 22.2% | 96.6°F
+[Alert] Low humidity — stay hydrated
+
+[Gemini Coach]: Hey there! It looks like it's a bit toasty and dry in your corner today. Try to take a break and maybe grab some water; staying hydrated can really help with focus and comfort, especially when the air is this dry!
+
+[Humidity] 22.1% | 97.2°F
+[Alert] Low humidity — stay hydrated
+calibrated! baseline: 15.5
+calibrated! baseline: 16.0
+calibrated! baseline: 18.0
+[Humidity] 20.8% | 99.1°F
+[Alert] Low humidity — stay hydrated
+
+[Gemini Coach]: Whoa there, you're looking a little melted, and your posture's following suit! Try sitting up straighter – imagine a string pulling your head towards the ceiling – and maybe grab some water, it's a bit like a desert in there! 🌵💧
+
+you are too close! at  20:00:08
+[Humidity] 20.5% | 99.9°F
+[Alert] Low humidity — stay hydrated
+you are too close! at  20:01:13
+
+[Gemini Coach]: Looking good on the posture front! Now, let's tackle that dry air – maybe grab a water or a humidifier to keep things comfy!
+
+(workspace) ellensiro@EllenRaspberryPi5:~/Smart-Workspace-Productivity-Coach $ 
+
+kspace) ellensiro@EllenRaspberryPi5:~/Smart-Workspace-Productivity-Coach $ libcamerify python3 run_productivity_coach.py --ttsEngine pico2wave --ttsLang en-US
+/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+[2:37:02.180977807] [22036]  INFO Camera camera_manager.cpp:340 libcamera v0.7.0+rpt20260205
+[2:37:02.202254318] [22158]  INFO RPI pisp.cpp:720 libpisp version v1.4.0 23-03-2026 (13:29:05)
+Exception in thread Thread-2:
+Traceback (most recent call last):
+  File "/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/threading.py", line 980, in _bootstrap_inner
+    self.run()
+  File "/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/threading.py", line 917, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/ellensiro/Smart-Workspace-Productivity-Coach/proximity_alert.py", line 39, in monitor_proximity
+    tts = TTS(**tts_kwargs)
+  File "/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/robot_hat/tts.py", line 51, in __init__
+    raise Exception("TTS engine: pico2wave is not installed.")
+Exception: TTS engine: pico2wave is not installed.
+[2:37:02.229203731] [22158]  INFO IPAProxy ipa_proxy.cpp:180 Using tuning file /usr/share/libcamera/ipa/rpi/pisp/ov5647.json
+[2:37:02.240607777] [22158]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36' for pipeline handler rpi/pisp
+[2:37:02.240722352] [22158]  INFO RPI pisp.cpp:1181 Registered camera /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 to CFE device /dev/media2 and ISP device /dev/media0 using PiSP variant BCM2712_D0
+[2:37:02.241476356] [22036]  INFO Camera camera.cpp:1215 configuring streams: (0) 640x480-RGB888/sRGB
+[2:37:02.241653635] [22158]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+[2:37:02.241988044] [22036]  INFO Camera camera.cpp:1215 configuring streams: (0) 640x480-RGB888/sRGB
+[2:37:02.242073508] [22158]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+[2:37:02.244750264] [22036]  INFO Camera camera.cpp:1215 configuring streams: (0) 640x480-RGB888/sRGB
+[2:37:02.245128562] [22158]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+[2:37:02.245499694] [22036]  INFO Camera camera.cpp:1215 configuring streams: (0) 640x480-RGB888/sRGB
+[2:37:02.245647658] [22158]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@1000120000/rp1/i2c@80000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+[Humidity] 20.8% | 98.6°F
+[Alert] Low humidity — stay hydrated
+Using camera index 0 (CAP_V4L2)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in "/home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/plugins"
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/ellensiro/miniconda3/envs/workspace/lib/python3.9/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+calibrated! baseline: 12.3
+calibrated! baseline: 8.3
+[Humidity] 21.0% | 98.4°F
+[Alert] Low humidity — stay hydrated
+
+[Gemini Coach]: Hey there! Looks like you're rocking that good posture – fantastic! Just a quick heads-up, your room might feel a *tiny* bit like the Sahara right now; consider a humidifier or a cool drink to make things even more comfortable.
+
+[Humidity] 20.8% | 98.8°F
+[Alert] Low humidity — stay hydrated
+
+[Gemini Coach]: Whoa there, champ! Looks like you're sinking into your chair a bit, and it's hotter than a dragon's breath in here. Let's straighten up and maybe find a cool drink, shall we? Your spine will thank you!

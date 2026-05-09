@@ -54,6 +54,16 @@ python -m pip install pyaudio
 python -m pip install lgpio
 ```
 
+```bash
+pip install google-genai
+pip install python-dotenv
+```
+
+Create API key for GenAI:
+    1. Go to the Google AI Studio. (https://aistudio.google.com/)
+    2. Create a new API Key.
+    3. To keep this key secure create '.env' file and add 'GEMINI_API_KEY=your_actual_key_here_without_quotes' paste your key.
+
 Ensure that audio actually plays
 
 ```bash
@@ -73,10 +83,21 @@ With Raspberry Pi camera via libcamerify:
 libcamerify python3 run_productivity_coach.py
 ```
 
+With external camera via libcamerify:
+```bash
+libcamerify run_productivity_coach.py --cameraId 1
+```
+
 Optional TTS engine:
 
 ```bash
 python3 run_productivity_coach.py --ttsEngine pico2wave --ttsLang en-US
+```
+
+With Raspberry Pi camera via libcamerify:
+
+```bash
+libcamerify python3 run_productivity_coach.py --ttsEngine pico2wave --ttsLang en-US
 ```
 
 ### Camera Modes (Raspberry Pi + USB)
@@ -119,4 +140,3 @@ DHT22      PiCar-X D0
 OUT   ->   Sig
 +     ->   3V3
 -     ->   GND
-
